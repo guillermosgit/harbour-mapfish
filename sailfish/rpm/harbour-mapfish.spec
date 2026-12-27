@@ -1,6 +1,6 @@
 Name:       harbour-mapfish
 Summary:    Offline maps and navigation
-Version:    1.0.4
+Version:    1.0.5
 Release:    1
 License:    ASL 2.0
 # Mapfish is an unofficial Sailfish OS port, highly inspired by and built on top of CoMaps
@@ -10,6 +10,7 @@ Source0:    %{name}-%{version}.tar.bz2
 Requires:   sailfishsilica-qt5 >= 0.10.9
 BuildRequires:  pkgconfig(sailfishapp) >= 1.0.2
 BuildRequires:  pkgconfig(Qt5Core)
+BuildRequires:  pkgconfig(Qt5DBus)
 BuildRequires:  pkgconfig(Qt5Network)
 BuildRequires:  pkgconfig(Qt5Gui)
 BuildRequires:  pkgconfig(Qt5Qml)
@@ -58,4 +59,5 @@ strip --strip-unneeded %{buildroot}%{_bindir}/%{name} %{buildroot}%{_datadir}/%{
 %{_bindir}/%{name}
 %{_datadir}/%{name}
 %{_datadir}/applications/%{name}.desktop
+%{_datadir}/applications/%{name}-open-url.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png

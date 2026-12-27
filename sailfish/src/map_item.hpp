@@ -20,6 +20,9 @@ class EglContextFactory;
 class MapItem : public QQuickItem
 {
   Q_OBJECT
+  // Set when a link opened the app, so that the map stays on it instead of moving to the device's
+  // position once that is found. Only matters until the map is created.
+  Q_PROPERTY(bool openedByLink MEMBER m_openedByLink NOTIFY openedByLinkChanged)
 
 public:
   explicit MapItem(QQuickItem * parent = nullptr);
@@ -27,6 +30,11 @@ public:
 
   // The QML engine constructs map items, so the framework is handed over before QML loads.
   static void SetFramework(Framework * framework);
+
+signals:
+  // The map exists and can be moved, also after having been replaced.
+  void engineCreated();
+  void openedByLinkChanged();
 
 protected:
   QSGNode * updatePaintNode(QSGNode * oldNode, UpdatePaintNodeData *) override;
@@ -46,6 +54,7 @@ private:
   std::unique_ptr<dp::ThreadSafeFactory> m_contextFactory;
   EglContextFactory * m_eglFactory = nullptr;
   bool m_engineCreated = false;
+  bool m_openedByLink = false;
   // Set on the render thread when Qt's own context no longer matches what m_eglFactory was built
   // against (e.g. the window was hidden and shown again, and Qt Quick rebuilt its context); cleared
   // once RecreateEngine has run on the GUI thread. Guards against queuing it more than once.

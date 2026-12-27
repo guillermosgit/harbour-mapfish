@@ -142,7 +142,7 @@ find_package(Threads REQUIRED)
 
 if (PLATFORM_SAILFISH)
   # Sailfish OS ships Qt 5.6, and Silica only exists for it.
-  find_package(Qt5 5.6 COMPONENTS REQUIRED Core Network Gui Qml Quick Positioning)
+  find_package(Qt5 5.6 COMPONENTS REQUIRED Core DBus Network Gui Qml Quick Positioning)
   message(STATUS "Found Qt version: ${Qt5_VERSION}")
 elseif (NOT PLATFORM_IPHONE AND NOT PLATFORM_ANDROID)
   list(APPEND qt_components Core Network)

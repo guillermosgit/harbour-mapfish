@@ -9,3 +9,4 @@ Name=Mapfish
 OrganizationName=app.mapfish
 ApplicationName=mapfish
 Permissions=Internet;Location
+ExecDBus=/usr/bin/harbour-mapfish

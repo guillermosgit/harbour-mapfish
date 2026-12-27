@@ -7,6 +7,8 @@ Page {
 
     // True when the page was opened to choose where trips start from, not to look at a place.
     property bool pickOrigin: false
+    // What to search for right away.
+    property string initialQuery
 
     allowedOrientations: Orientation.Portrait
 
@@ -45,7 +47,13 @@ Page {
                 onTextChanged: results.query = text
                 EnterKey.iconSource: "image://theme/icon-m-enter-close"
                 EnterKey.onClicked: focus = false
-                Component.onCompleted: forceActiveFocus()
+                Component.onCompleted: {
+                    // The keyboard would only cover the results of a search that is already set.
+                    if (page.initialQuery !== "")
+                        text = page.initialQuery
+                    else
+                        forceActiveFocus()
+                }
 
                 Connections {
                     target: results
