@@ -121,6 +121,7 @@ void MapItem::CreateEngine()
   p.m_apiVersion = dp::ApiVersion::OpenGLES3;
   p.m_surfaceWidth = size.width();
   p.m_surfaceHeight = size.height();
+  p.m_hints.m_isLaunchByDeepLink = m_openedByLink;
   p.m_visualScale = static_cast<float>(dp::VisualScale(dpi));
 
   gui::Skin skin(gui::ResolveGuiSkinFile("default"), p.m_visualScale);
@@ -140,6 +141,7 @@ void MapItem::CreateEngine()
   m_framework.CreateDrapeEngine(make_ref(m_contextFactory), std::move(p));
   m_framework.EnterForeground();
   m_engineCreated = true;
+  emit engineCreated();
 }
 
 void MapItem::RecreateEngine()

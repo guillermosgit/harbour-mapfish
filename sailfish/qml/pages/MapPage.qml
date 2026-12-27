@@ -9,6 +9,8 @@ Page {
 
     MapItem {
         anchors.fill: parent
+        openedByLink: links.pending
+        onEngineCreated: links.mapReady()
     }
 
     IconButton {

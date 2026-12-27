@@ -21,6 +21,8 @@ add_library(comaps_app SHARED
   src/location_controller.hpp
   src/map_layers.cpp
   src/map_layers.hpp
+  src/map_links.cpp
+  src/map_links.hpp
   src/map_item.cpp
   src/map_item.hpp
   src/place_page.cpp
@@ -44,6 +46,7 @@ target_link_libraries(comaps_app
     drape
     platform
     location_service
+    Qt5::DBus
     Qt5::Quick
     Qt5::Qml
     Qt5::Gui
@@ -61,7 +64,7 @@ set_target_properties(${PROJECT_NAME} PROPERTIES INSTALL_RPATH ${CMAKE_INSTALL_P
 install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION bin)
 install(TARGETS comaps_app LIBRARY DESTINATION ${APP_LIB_DIR})
 install(DIRECTORY qml DESTINATION ${APP_SHARE_DIR})
-install(FILES ${PROJECT_NAME}.desktop DESTINATION share/applications)
+install(FILES ${PROJECT_NAME}.desktop ${PROJECT_NAME}-open-url.desktop DESTINATION share/applications)
 foreach(size 86 108 128 172)
   install(FILES icons/${size}x${size}/${PROJECT_NAME}.png DESTINATION share/icons/hicolor/${size}x${size}/apps)
 endforeach()

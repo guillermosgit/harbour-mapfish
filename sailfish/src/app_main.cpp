@@ -1,6 +1,7 @@
 #include "sailfish/src/country_model.hpp"
 #include "sailfish/src/location_controller.hpp"
 #include "sailfish/src/map_layers.hpp"
+#include "sailfish/src/map_links.hpp"
 #include "sailfish/src/map_item.hpp"
 #include "sailfish/src/place_page.hpp"
 #include "sailfish/src/route_controller.hpp"
@@ -55,6 +56,7 @@ __attribute__((visibility("default"))) int ComapsMain(int argc, char * argv[])
     sailfish::PlacePage placePage(framework);
     sailfish::LocationController locationController(framework);
     sailfish::MapLayers mapLayers(framework);
+    sailfish::MapLinks mapLinks(framework);
     sailfish::TripOrigin tripOrigin;
     sailfish::SearchModel::SetTripOrigin(&tripOrigin);
     sailfish::RouteController routeController(framework, tripOrigin);
@@ -69,11 +71,13 @@ __attribute__((visibility("default"))) int ComapsMain(int argc, char * argv[])
     view->rootContext()->setContextProperty(QStringLiteral("placePage"), &placePage);
     view->rootContext()->setContextProperty(QStringLiteral("location"), &locationController);
     view->rootContext()->setContextProperty(QStringLiteral("layers"), &mapLayers);
+    view->rootContext()->setContextProperty(QStringLiteral("links"), &mapLinks);
     view->rootContext()->setContextProperty(QStringLiteral("origin"), &tripOrigin);
     view->rootContext()->setContextProperty(QStringLiteral("route"), &routeController);
     view->rootContext()->setContextProperty(QStringLiteral("transitRoute"), &transitRouteController);
     view->setSource(SailfishApp::pathToMainQml());
     view->show();
+    mapLinks.RegisterService();
 
     result = app->exec();
 

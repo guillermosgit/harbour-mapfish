@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Mapfish
+Icon=harbour-mapfish
+NoDisplay=true
+MimeType=x-scheme-handler/geo;
+X-Maemo-Service=app.mapfish.mapfish
+X-Maemo-Object-Path=/app/mapfish/mapfish
+X-Maemo-Method=app.mapfish.mapfish.openUrl
